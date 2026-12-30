@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <title>SmartParking Admin</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Administratörspanel för SmartParking">
+    <link rel="icon" href="data:,">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="tailwind.css">
+</head>
+
+<body class="bg-indigo-50">
+    <header class="text-2xl bg-indigo-800 text-white p-3">
+        SmartParking Admin
+    </header>
+
+    <div class="flex flex-col md:flex-row group">
+
+        <nav class="flex flex-col w-full gap-1.5 md:w-1/5 p-2" role="tablist">
+            <button id="button-tab-1" role="tab" aria-selected="true"
+                class="p-1 font-medium cursor-pointer text-left text-indigo-600 hover:text-indigo-900 transition border-2 border-transparent rounded-sm focus-visible:outline-2 outline-offset-2 outline-pink-600 aria-selected:text-white hover:aria-selected:text-white aria-selected:bg-indigo-500"
+                onclick="[...this.parentElement.children].forEach(el => el.ariaSelected = el === this ? 'true' : 'false')">
+                Översikt
+            </button>
+            <button id="button-tab-2" role="tab" aria-selected="false"
+                class="p-1 font-medium cursor-pointer text-left text-indigo-600 hover:text-indigo-900 transition border-2 border-transparent rounded-sm focus-visible:outline-2 outline-offset-2 outline-pink-600 aria-selected:text-white hover:aria-selected:text-white aria-selected:bg-indigo-500"
+                onclick="[...this.parentElement.children].forEach(el => el.ariaSelected = el === this ? 'true' : 'false')">
+                Kameravyer
+            </button>
+            <button id="button-tab-3" role="tab" aria-selected="false"
+                class="p-1 font-medium cursor-pointer text-left text-indigo-600 hover:text-indigo-900 transition border-2 border-transparent rounded-sm focus-visible:outline-2 outline-offset-2 outline-pink-600 aria-selected:text-white hover:aria-selected:text-white aria-selected:bg-indigo-500"
+                onclick="[...this.parentElement.children].forEach(el => el.ariaSelected = el === this ? 'true' : 'false')">
+                Prisinställningar
+            </button>
+        </nav>
+
+        <main class="w-full md:w-4/5 bg-white p-4 md:border-s border-b border-indigo-200">
+            <div class="hidden group-has-[#button-tab-1[aria-selected='true']]:flex flex-col" role="tabpanel">
+                <h2 class="text-2xl font-bold mb-1">Garageplan A – Status</h2>
+                <div class="flex flex-col sm:flex-row gap-3 my-3">
+                    <div class="w-full sm:w-1/3 sm:flex">
+                        <div class="flex-1 border border-indigo-200 border-s-4 border-s-indigo-500 rounded-sm p-1">
+                            <div class="py-1 px-2">
+                                <h3 class="text-gray-600">Intäkter idag</h3>
+                                <p class="text-lg font-bold">4 500 kr</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-1/3 sm:flex">
+                        <div class="flex-1 border border-indigo-200 border-s-4 border-s-indigo-500 rounded-sm p-1">
+                            <div class="py-1 px-2">
+                                <h3 class="text-gray-600">Aktuell beläggning</h3>
+                                <p class="text-lg font-bold">87%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-1/3 sm:flex">
+                        <div class="flex-1 border border-indigo-200 border-s-4 border-s-red-700 rounded-sm p-1">
+                            <div class="py-1 px-2 flex justify-between">
+                                <div class="">
+                                    <h3 class="text-gray-600">Felanmälda rutor</h3>
+                                    <p class="text-lg font-bold">1 st</p>
+                                </div>
+                                <div class="m-1 flex flex-col justify-center">
+                                    <div class="bg-red-700 rounded-sm text-white text-xs py-1 px-2">Åtgärd
+                                        krävs
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="my-3">
+                    <h3 class="text-xl font-bold mb-1">Senaste aktivitet</h3>
+                    <table class="table-auto w-11/12">
+                        <thead class="border-b text-left">
+                            <tr class="border-b border-b-indigo-200">
+                                <th class="ps-3">Reg-nr</th>
+                                <th>Tidpunkt (In)</th>
+                                <th>Ruta</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="even:bg-indigo-50 leading-9 border-b border-b-indigo-200">
+                                <td class="font-semibold ps-3">ABC-123</td>
+                                <td>14:22</td>
+                                <td>Ruta 04</td>
+                                <td><span class="rounded-sm bg-green-700 text-white text-xs py-1 px-2">Aktiv</span></td>
+                            </tr>
+                            <tr class="even:bg-indigo-50 leading-9 border-b border-b-indigo-200">
+                                <td class="font-semibold ps-3">XYZ-987</td>
+                                <td>14:05</td>
+                                <td>Ruta 19</td>
+                                <td><span class="rounded-sm bg-green-700 text-white text-xs py-1 px-2">Aktiv</span></td>
+                            </tr>
+                            <tr class="even:bg-indigo-50 leading-9 border-b border-b-indigo-200">
+                                <td class="font-semibold ps-3">KML-442</td>
+                                <td>13:58</td>
+                                <td>Ruta 12</td>
+                                <td><span class="rounded-sm bg-gray-500 text-white text-xs py-1 px-2">Avslutad</span>
+                                </td>
+                            </tr>
+                            <tr class="even:bg-indigo-50 leading-9 border-b border-b-indigo-200">
+                                <td class="font-semibold ps-3">LZX-757</td>
+                                <td>11:23</td>
+                                <td>Ruta 11</td>
+                                <td><span class="rounded-sm bg-green-700 text-white text-xs py-1 px-2">Aktiv</span></td>
+                            </tr>
+                            <tr class="even:bg-indigo-50 leading-9 border-b border-b-indigo-200">
+                                <td class="font-semibold ps-3">ULL-147</td>
+                                <td>10:57</td>
+                                <td>Ruta 01</td>
+                                <td><span class="rounded-sm bg-green-700 text-white text-xs py-1 px-2">Aktiv</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-1">Aktuella felanmälningar</h3>
+                    <div class="border border-indigo-200 rounded-sm p-4">
+                        <div class="flex flex-col sm:flex-row justify-between">
+                            <span class="my-1">
+                                <span class="bg-red-700 text-white rounded-sm text-sm p-1 me-2">Ruta 14</span>
+                                Laddstolpe ur funktion (Kortslutning)
+                            </span>
+                            <button
+                                class="bg-red-700 hover:bg-red-900 transition text-white rounded-sm cursor-pointer py-1 px-2 focus-visible:outline-2 outline-offset-2 outline-pink-500"
+                                command="show-modal" commandfor="confirm-fixed-dialog">
+                                Markera som åtgärdad
+                            </button>
+                        </div>
+                    </div>
+                    <dialog id="confirm-fixed-dialog"
+                        class="m-auto p-4 rounded-lg backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+                        <p>Vill du markera denna ruta som åtgärdad?</p>
+                        <div class="mt-2 flex gap-2 justify-end">
+                            <button
+                                class="bg-indigo-500 hover:bg-indigo-800 transition text-white rounded-sm py-1 px-2 cursor-pointer focus-visible:outline-2 outline-offset-2 outline-pink-500"
+                                command="close" commandfor="confirm-fixed-dialog">Bekräfta</button>
+                            <button
+                                class="bg-indigo-400 hover:bg-indigo-700 transition text-white rounded-sm py-1 px-2 cursor-pointer focus-visible:outline-2 outline-offset-2 outline-pink-500"
+                                command="close" commandfor="confirm-fixed-dialog">Stäng</button>
+                        </div>
+                    </dialog>
+                </div>
+            </div>
+
+            <div class="hidden group-has-[#button-tab-2[aria-selected='true']]:block" role="tabpanel">
+                <h2 class="text-2xl font-bold mb-1">Kameravyer</h2>
+                <div class="flex flex-wrap gap-3 text-4xl">
+                    <div class="border border-indigo-200 rounded-sm w-[4em] h-[2em] flex items-center justify-center"
+                        aria-label="kameravy 1">
+                        <span class="red" aria-hidden="true">🚗</span>
+                    </div>
+                    <div class="border border-indigo-200 rounded-sm w-[4em] h-[2em] flex items-center justify-center"
+                        aria-label="kameravy 2">
+                        <span class="blue" aria-hidden="true">🚗</span>
+                    </div>
+                    <div class="border border-indigo-200 rounded-sm w-[4em] h-[2em] flex items-center justify-center"
+                        aria-label="kameravy 3">
+                        <span class="green" aria-hidden="true">🚗</span>
+                    </div>
+                    <div class="border border-indigo-200 rounded-sm w-[4em] h-[2em] flex items-center justify-center"
+                        aria-label="kameravy 4">
+                        <span class="yellow" aria-hidden="true">🚗</span>
+                    </div>
+                    <div class="border border-indigo-200 rounded-sm w-[4em] h-[2em] flex items-center justify-center"
+                        aria-label="kameravy 5">
+                        <span class="red" aria-hidden="true">🚗</span>
+                    </div>
+                    <div class="border border-indigo-200 rounded-sm w-[4em] h-[2em] flex items-center justify-center"
+                        aria-label="kameravy 6">
+                        <span class="blue" aria-hidden="true">🚗</span>
+                    </div>
+                    <div class="border border-indigo-200 rounded-sm w-[4em] h-[2em] flex items-center justify-center"
+                        aria-label="kameravy 7">
+                        <span class="green" aria-hidden="true">🚗</span>
+                    </div>
+                    <div class="border border-indigo-200 rounded-sm w-[4em] h-[2em] flex items-center justify-center"
+                        aria-label="kameravy 8">
+                        <span class="yellow" aria-hidden="true">🚗</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden group-has-[#button-tab-3[aria-selected='true']]:block" role="tabpanel">
+                <h2 class="text-2xl font-bold mb-1">Prisinställningar</h2>
+                <form>
+                    <div class="mb-3">
+                        <label for="hourlyRate" class="">Timpris i kronor</label>
+                        <input type="number" class="block p-1 border border-indigo-200 rounded-sm" id="hourlyRate"
+                            min="0" max="100" value="10">
+                    </div>
+                    <div class="mb-3">
+                        <label for="dailyRate" class="">Dygnspris i kronor</label>
+                        <input type="number" class="block p-1 border border-indigo-200 rounded-sm" id="dailyRate"
+                            min="0" max="1000" value="60">
+                    </div>
+                    <button type="button"
+                        class="float-end bg-indigo-500 hover:bg-indigo-800 transition text-white rounded-sm py-1 px-2 cursor-pointer focus-visible:outline-2 outline-offset-2 outline-pink-500">Spara
+                        ändringar</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <footer class="p-2 text-center text-sm">
+        © 2026 SmartParking AB — Internkontroll
+    </footer>
+</body>
+
+</html>

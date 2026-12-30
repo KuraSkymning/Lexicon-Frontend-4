@@ -1,0 +1,19 @@
+.red {
+  color: transparent;
+  text-shadow: 0 0 0 red;
+}
+
+.blue {
+  color: transparent;
+  text-shadow: 0 0 0 blue;
+}
+
+.green {
+  color: transparent;
+  text-shadow: 0 0 0 green;
+}
+
+.yellow {
+  color: transparent;
+  text-shadow: 0 0 0 yellow;
+}

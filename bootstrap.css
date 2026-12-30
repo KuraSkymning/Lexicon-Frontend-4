@@ -1,0 +1,65 @@
+:root {
+  --my-primary: #8064a2;
+  --my-primary-hover: #5d4779;
+}
+
+.border-start-primary {
+  border-left: 5px solid var(--my-primary);
+}
+
+.border-start-danger {
+  border-left: 5px solid var(--bs-danger);
+}
+
+.btn-primary,
+.btn-primary:active,
+.btn-primary:visited,
+.btn-primary:focus,
+.btn-primary:active:focus {
+  background-color: var(--my-primary) !important;
+  border-color: var(--my-primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--my-primary-hover) !important;
+}
+
+.nav-link {
+  color: var(--my-primary) !important;
+}
+
+.nav-link:hover {
+  color: var(--my-primary-hover) !important;
+}
+
+.nav-link.active,
+.bg-primary {
+  color: #fff !important;
+  background-color: var(--my-primary) !important;
+}
+
+.spot {
+  font-size: 4rem;
+  width: 12rem;
+  height: 8rem;
+}
+
+.red {
+  color: transparent;
+  text-shadow: 0 0 0 red;
+}
+
+.blue {
+  color: transparent;
+  text-shadow: 0 0 0 blue;
+}
+
+.green {
+  color: transparent;
+  text-shadow: 0 0 0 green;
+}
+
+.yellow {
+  color: transparent;
+  text-shadow: 0 0 0 yellow;
+}
